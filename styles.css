@@ -249,9 +249,13 @@ a { color: inherit; text-decoration: none; }
 .skill-tile:hover { background: var(--acid); color: var(--ink); }
 .skill-logo { height: 74px; display: flex; align-items: center; position: relative; font-family: "DM Mono", monospace; color: var(--acid); font-size: 24px; }
 .skill-tile:hover .skill-logo { color: var(--ink); }
-.skill-logo img { height: 52px; width: 52px; object-fit: contain; position: absolute; left: 0; }
+.skill-logo img { height: 52px; width: 52px; object-fit: contain; display: block; }
 .skill-logo span { position: relative; z-index: 1; }
-.skill-tile h3 { margin: 0; font-size: 17px; line-height: 1.1; }
+.skill-tile h3 { margin: 0; font-size: 17px; line-height: 1.1; min-height: 38px; display: flex; align-items: end; }
+.skill-logo.sql-logo { font-size: 56px; line-height: 1; }
+.skill-logo.chain-logo { font-size: 46px; }
+.skill-logo.graph-logo { font-size: 50px; }
+.skill-logo.mcp-logo { font-size: 54px; }
 
 .stack { max-width: 1280px; margin: 0 auto; padding: 120px 32px; }
 .stack-cloud { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 55px; }
