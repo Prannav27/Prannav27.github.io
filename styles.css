@@ -105,7 +105,7 @@ a { color: inherit; text-decoration: none; }
 
 .roadmap {
   position: relative;
-  height: 900px;
+  height: 850px;
   border: 1px solid var(--line);
   background:
     linear-gradient(rgba(17,16,14,.035) 1px, transparent 1px),
@@ -119,13 +119,33 @@ a { color: inherit; text-decoration: none; }
 .roadmap-line { stroke: var(--ink); stroke-width: 5; }
 .roadmap-dashes { stroke: var(--paper); stroke-width: 2; stroke-dasharray: 9 13; }
 
-.milestone { position: absolute; width: 0; height: 0; z-index: 2; }
+.road-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 245px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  z-index: 2;
+}
+.road-row-1 { top: 0; }
+.road-row-2 { top: 282px; }
+.road-row-3 { top: 520px; grid-template-columns: 1fr; }
+.milestone {
+  position: relative;
+  width: 265px;
+  height: 245px;
+  justify-self: center;
+}
+.road-row-3 .milestone { justify-self: center; }
 .milestone-marker {
   position: absolute;
   width: 54px;
   height: 54px;
-  left: -27px;
-  top: -27px;
+  left: 50%;
+  bottom: -27px;
+  transform: translateX(-50%);
   border-radius: 50%;
   background: var(--acid);
   border: 8px solid var(--ink);
@@ -134,23 +154,11 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
 }
 .milestone-marker span { font-family: "DM Mono", monospace; font-size: 9px; font-weight: 500; }
-.milestone-marker::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 0;
-  left: 44px;
-  top: -22px;
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-  border-left: 20px solid var(--orange);
-  filter: drop-shadow(2px 2px 0 var(--ink));
-  transform: rotate(-18deg);
-}
 .milestone-card {
   position: absolute;
   width: 265px;
-  min-height: 112px;
+  min-height: 132px;
+  top: 18px;
   padding: 14px 16px;
   background: var(--paper);
   border: 1px solid var(--ink);
@@ -159,16 +167,28 @@ a { color: inherit; text-decoration: none; }
 .milestone-card p { margin: 0 0 8px; font-family: "DM Mono", monospace; font-size: 8px; letter-spacing: .12em; color: #77756e; }
 .milestone-card h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.15; }
 .milestone-card span { font-size: 11px; color: var(--orange); font-weight: 700; }
-.milestone-1 { left: 18.3%; top: 80%; }
-.milestone-1 .milestone-card { left: 38px; top: 38px; }
-.milestone-2 { left: 43.3%; top: 66.7%; }
-.milestone-2 .milestone-card { left: 38px; top: 38px; }
-.milestone-3 { left: 21.7%; top: 48.9%; }
-.milestone-3 .milestone-card { left: 38px; top: 38px; }
-.milestone-4 { left: 70.8%; top: 33.3%; }
-.milestone-4 .milestone-card { right: 38px; top: 38px; }
-.milestone-5 { left: 49.2%; top: 15.6%; }
-.milestone-5 .milestone-card { right: 38px; top: 38px; }
+.flag {
+  position: absolute;
+  width: 3px;
+  height: 86px;
+  right: -18px;
+  bottom: -62px;
+  background: var(--ink);
+  transform-origin: bottom;
+}
+.flag i {
+  display: block;
+  width: 48px;
+  height: 28px;
+  background: var(--orange);
+  clip-path: polygon(0 0, 100% 18%, 78% 52%, 100% 86%, 0 100%);
+  transform-origin: left center;
+  animation: flag-wave 1.8s ease-in-out infinite alternate;
+}
+@keyframes flag-wave {
+  from { transform: skewY(-3deg) scaleX(.94); }
+  to { transform: skewY(5deg) scaleX(1.02); }
+}
 
 .capabilities { max-width: 1280px; margin: 0 auto 120px; padding: 0 32px; display: grid; grid-template-columns: repeat(3,1fr); }
 .capability-card { min-height: 430px; border: 1px solid var(--line); border-right: 0; padding: 28px; display: flex; flex-direction: column; transition: background .25s, transform .25s; }
@@ -220,8 +240,12 @@ footer { height: 74px; background: var(--ink); color: #77756e; padding: 0 max(32
   .hero h1 { font-size: 90px; }
   .journey-heading { display: block; }
   .journey-heading > p { margin-top: 24px; }
-  .roadmap { height: 820px; }
-  .milestone-card { width: 230px; }
+  .roadmap { height: auto; min-height: 850px; padding: 20px 0; }
+  .roadmap-path { opacity: .35; }
+  .road-row { position: relative; top: auto !important; height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 30px; }
+  .road-row-3 { grid-template-columns: 1fr; }
+  .milestone { width: min(265px, 92%); height: 245px; }
+  .milestone-card { width: 100%; }
   .capabilities { grid-template-columns: 1fr; }
   .capability-card, .capability-card:last-child { border-right: 1px solid var(--line); border-bottom: 0; min-height: 380px; }
   .capability-card:last-child { border-bottom: 1px solid var(--line); }
@@ -239,14 +263,12 @@ footer { height: 74px; background: var(--ink); color: #77756e; padding: 0 max(32
   .hero-foot { display: none; }
   .journey, .stack { padding: 85px 20px 55px; }
   .journey-heading h2, .stack h2 { font-size: 43px; }
-  .roadmap { height: 760px; }
-  .milestone-card { width: 190px; }
+  .roadmap { height: auto; min-height: 0; }
+  .road-row { grid-template-columns: 1fr; }
+  .road-row-3 { grid-template-columns: 1fr; }
+  .milestone { width: min(265px, calc(100% - 40px)); }
+  .milestone-card { width: 100%; }
   .milestone-card h3 { font-size: 14px; }
-  .milestone-1 .milestone-card,
-  .milestone-2 .milestone-card,
-  .milestone-3 .milestone-card,
-  .milestone-5 .milestone-card { left: 24px; }
-  .milestone-4 .milestone-card { right: 24px; }
   .capabilities { padding: 0 20px; margin-bottom: 85px; }
   .systems { padding: 85px 20px; }
   .section-heading { display: block; }
