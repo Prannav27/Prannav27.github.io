@@ -15,22 +15,45 @@ reveals.forEach((element, index) => {
   observer.observe(element);
 });
 
-const binaryField = document.querySelector(".binary-field");
-if (binaryField) {
-  const patterns = [
-    "10110\n00101\n11010\n01100\n10011",
-    "01001\n11100\n00110\n10010\n01111",
-    "11000\n10111\n01010\n11101\n00100",
-    "01101\n10011\n11100\n01001\n10110"
-  ];
+const canvas = document.getElementById("binary-rain");
+if (canvas) {
+  const context = canvas.getContext("2d");
+  const fontSize = 13;
+  let columns = [];
+  let drops = [];
 
-  for (let i = 0; i < 14; i++) {
-    const column = document.createElement("div");
-    column.className = `binary-column${i % 5 === 0 ? " accent" : ""}`;
-    column.textContent = patterns[i % patterns.length].repeat(3);
-    column.style.left = `${4 + i * 7}%`;
-    column.style.animationDuration = `${7 + (i % 5)}s`;
-    column.style.animationDelay = `${-(i % 7)}s`;
-    binaryField.appendChild(column);
-  }
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = rect.width * scale;
+    canvas.height = rect.height * scale;
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    columns = Math.ceil(rect.width / fontSize);
+    drops = Array.from({ length: columns }, () => Math.random() * (rect.height / fontSize));
+  };
+
+  const draw = () => {
+    const rect = canvas.getBoundingClientRect();
+    context.fillStyle = "rgba(17, 16, 14, 0.12)";
+    context.fillRect(0, 0, rect.width, rect.height);
+    context.font = `${fontSize}px DM Mono, monospace`;
+
+    for (let i = 0; i < drops.length; i++) {
+      const binary = Math.random() > 0.5 ? "1" : "0";
+      const x = i * fontSize;
+      const y = drops[i] * fontSize;
+      context.fillStyle = i % 7 === 0 ? "#d6ff3f" : "rgba(214, 255, 63, 0.55)";
+      context.shadowColor = "rgba(214, 255, 63, 0.45)";
+      context.shadowBlur = i % 7 === 0 ? 7 : 2;
+      context.fillText(binary, x, y);
+      context.shadowBlur = 0;
+
+      if (y > rect.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  };
+
+  resize();
+  window.addEventListener("resize", resize);
+  setInterval(draw, 55);
 }
