@@ -259,17 +259,17 @@ a { color: inherit; text-decoration: none; }
 .skill-logo.mcp-logo { font-size: 54px; }
 
 .resume-page {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   padding: 100px max(32px, calc((100vw - 1216px)/2));
 }
 .resume-heading { max-width: 1216px; margin: 0 auto 70px; }
 .resume-heading h2 { margin: 0; font-size: clamp(48px, 6vw, 78px); line-height: .95; letter-spacing: -.05em; }
-.resume-heading h2 em { color: #628000; font-family: Georgia, serif; font-weight: 400; }
+.resume-heading h2 em { color: var(--acid); font-family: Georgia, serif; font-weight: 400; }
 .resume-timeline {
   max-width: 1216px;
   margin: 0 auto;
-  border-left: 1px solid var(--ink);
+  border-left: 1px solid var(--paper);
 }
 .resume-entry {
   position: relative;
@@ -285,26 +285,26 @@ a { color: inherit; text-decoration: none; }
   top: 5px;
   width: 13px;
   height: 13px;
-  border: 3px solid var(--paper);
+  border: 3px solid var(--ink);
   border-radius: 50%;
   background: var(--acid);
-  box-shadow: 0 0 0 1px var(--ink);
+  box-shadow: 0 0 0 1px var(--paper);
 }
 .resume-date {
   font-family: "DM Mono", monospace;
   font-size: 9px;
   letter-spacing: .08em;
   line-height: 1.5;
-  color: #77756e;
+  color: #aaa89f;
   padding-top: 2px;
 }
 .resume-content { max-width: 820px; }
-.resume-role { margin: 0 0 5px; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #628000; }
+.resume-role { margin: 0 0 5px; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--acid); }
 .resume-content h3 { margin: 0 0 18px; font-size: 34px; letter-spacing: -.035em; }
 .resume-content h4 { margin: 26px 0 10px; font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .resume-content ul { margin: 0; padding-left: 18px; }
-.resume-content li { margin: 0 0 8px; font-size: 14px; line-height: 1.55; color: #44433e; }
-.resume-content p:not(.resume-role) { font-size: 14px; line-height: 1.55; color: #44433e; }
+.resume-content li { margin: 0 0 8px; font-size: 14px; line-height: 1.55; color: #c8c6be; }
+.resume-content p:not(.resume-role) { font-size: 14px; line-height: 1.55; color: #c8c6be; }
 .education-meta { font-family: "DM Mono", monospace; font-weight: 700; }
 
 .stack { max-width: 1280px; margin: 0 auto; padding: 120px 32px; }
@@ -312,10 +312,10 @@ a { color: inherit; text-decoration: none; }
 .stack-cloud span { border: 1px solid var(--ink); padding: 16px 22px; font-family: "DM Mono", monospace; font-size: 13px; }
 .stack-cloud span:nth-child(3n) { background: var(--acid); }
 
-.contact { background: var(--orange); min-height: 520px; padding: 90px max(32px, calc((100vw - 1216px)/2)); }
-.contact .eyebrow { color: rgba(17,16,14,.55); }
+.contact { background: var(--ink); color: var(--paper); min-height: 520px; padding: 90px max(32px, calc((100vw - 1216px)/2)); border-top: 1px solid #37362f; }
+.contact .eyebrow { color: #aaa89f; }
+.contact h2 em { color: var(--acid); }
 .contact h2 { font-size: clamp(60px, 8vw, 110px); line-height: .88; letter-spacing: -.06em; margin: 0 0 50px; }
-.contact h2 em { font-family: Georgia, serif; font-weight: 400; }
 .contact-link { font-family: "DM Mono", monospace; font-size: clamp(16px,2vw,26px); border-bottom: 2px solid; padding-bottom: 6px; }
 .contact-link span { font-size: 16px; }
 .contact-links { display: flex; gap: 30px; margin-top: 55px; font-family: "DM Mono", monospace; font-size: 11px; }
