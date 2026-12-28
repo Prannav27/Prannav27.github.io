@@ -96,12 +96,77 @@ a { color: inherit; text-decoration: none; }
 .hero-foot { max-width: 1280px; margin: 0 auto; height: 52px; padding: 0 32px; display: flex; align-items: center; gap: 22px; color: #77756e; font-family: "DM Mono", monospace; font-size: 8px; letter-spacing: .16em; }
 .hero-foot .line { height: 1px; flex: 1; background: #36352f; }
 
-.manifesto { max-width: 1280px; margin: 0 auto; padding: 120px 32px 70px; }
+.journey { max-width: 1280px; margin: 0 auto; padding: 110px 32px 100px; }
 .eyebrow { font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .16em; color: #77756e; margin: 0 0 32px; }
-.manifesto h2, .stack h2 { font-size: clamp(44px, 6vw, 82px); line-height: 1.02; letter-spacing: -.045em; max-width: 1080px; margin: 0; }
-.manifesto h2 em, .stack h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--orange); }
-.manifesto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; margin-left: 36%; }
-.manifesto-grid p { font-size: 16px; line-height: 1.7; color: #595852; }
+.journey-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 38px; }
+.journey-heading h2, .stack h2 { font-size: clamp(44px, 6vw, 82px); line-height: 1.02; letter-spacing: -.045em; max-width: 1080px; margin: 0; }
+.journey-heading h2 em, .stack h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--orange); }
+.journey-heading > p { max-width: 300px; color: #77756e; font-size: 13px; line-height: 1.6; }
+
+.roadmap {
+  position: relative;
+  height: 900px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(17,16,14,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,16,14,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  overflow: hidden;
+}
+.roadmap-path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.roadmap-path path { fill: none; vector-effect: non-scaling-stroke; }
+.roadmap-shadow { stroke: rgba(17,16,14,.14); stroke-width: 18; }
+.roadmap-line { stroke: var(--ink); stroke-width: 5; }
+.roadmap-dashes { stroke: var(--paper); stroke-width: 2; stroke-dasharray: 9 13; }
+
+.milestone { position: absolute; width: 0; height: 0; z-index: 2; }
+.milestone-marker {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  left: -27px;
+  top: -27px;
+  border-radius: 50%;
+  background: var(--acid);
+  border: 8px solid var(--ink);
+  box-shadow: 0 0 0 3px var(--acid);
+  display: grid;
+  place-items: center;
+}
+.milestone-marker span { font-family: "DM Mono", monospace; font-size: 9px; font-weight: 500; }
+.milestone-marker::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 44px;
+  top: -22px;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid var(--orange);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  transform: rotate(-18deg);
+}
+.milestone-card {
+  position: absolute;
+  width: 265px;
+  min-height: 112px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.milestone-card p { margin: 0 0 8px; font-family: "DM Mono", monospace; font-size: 8px; letter-spacing: .12em; color: #77756e; }
+.milestone-card h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.15; }
+.milestone-card span { font-size: 11px; color: var(--orange); font-weight: 700; }
+.milestone-1 { left: 18.3%; top: 80%; }
+.milestone-1 .milestone-card, .milestone-3 .milestone-card { left: 38px; top: 38px; }
+.milestone-2 { left: 43.3%; top: 66.7%; }
+.milestone-2 .milestone-card, .milestone-4 .milestone-card { right: 38px; bottom: 38px; }
+.milestone-3 { left: 21.7%; top: 48.9%; }
+.milestone-4 { left: 70.8%; top: 33.3%; }
+.milestone-5 { left: 49.2%; top: 15.6%; }
+.milestone-5 .milestone-card { right: 38px; bottom: 38px; }
 
 .capabilities { max-width: 1280px; margin: 0 auto 120px; padding: 0 32px; display: grid; grid-template-columns: repeat(3,1fr); }
 .capability-card { min-height: 430px; border: 1px solid var(--line); border-right: 0; padding: 28px; display: flex; flex-direction: column; transition: background .25s, transform .25s; }
@@ -151,7 +216,10 @@ footer { height: 74px; background: var(--ink); color: #77756e; padding: 0 max(32
   .hero { min-height: auto; }
   .binary-field { height: 280px; margin-top: 20px; }
   .hero h1 { font-size: 90px; }
-  .manifesto-grid { margin-left: 0; gap: 30px; }
+  .journey-heading { display: block; }
+  .journey-heading > p { margin-top: 24px; }
+  .roadmap { height: 820px; }
+  .milestone-card { width: 230px; }
   .capabilities { grid-template-columns: 1fr; }
   .capability-card, .capability-card:last-child { border-right: 1px solid var(--line); border-bottom: 0; min-height: 380px; }
   .capability-card:last-child { border-bottom: 1px solid var(--line); }
@@ -167,9 +235,13 @@ footer { height: 74px; background: var(--ink); color: #77756e; padding: 0 max(32
   .button { justify-content: space-between; }
   .binary-field { height: 220px; }
   .hero-foot { display: none; }
-  .manifesto, .stack { padding: 85px 20px 55px; }
-  .manifesto h2, .stack h2 { font-size: 43px; }
-  .manifesto-grid { grid-template-columns: 1fr; margin-top: 35px; }
+  .journey, .stack { padding: 85px 20px 55px; }
+  .journey-heading h2, .stack h2 { font-size: 43px; }
+  .roadmap { height: 760px; }
+  .milestone-card { width: 190px; }
+  .milestone-card h3 { font-size: 14px; }
+  .milestone-1 .milestone-card, .milestone-3 .milestone-card { left: 24px; }
+  .milestone-2 .milestone-card, .milestone-4 .milestone-card, .milestone-5 .milestone-card { right: 24px; }
   .capabilities { padding: 0 20px; margin-bottom: 85px; }
   .systems { padding: 85px 20px; }
   .section-heading { display: block; }
