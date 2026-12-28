@@ -148,6 +148,7 @@ a { color: inherit; text-decoration: none; }
   height: 245px;
   justify-self: center;
 }
+.milestone-link { display: block; width: 265px; height: 245px; color: inherit; }
 .road-row-3 .milestone { justify-self: center; }
 .milestone-marker {
   position: absolute;
